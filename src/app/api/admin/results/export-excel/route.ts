@@ -88,7 +88,7 @@ export async function GET(request: NextRequest) {
         'Candidate Name': user.name,
         'Login Email': user.email,
         'Status': status,
-        'Score (/50)': score,
+        'Score': score,
         'Percentage': percentage,
         'Correct Answers': correct,
         'Incorrect Answers': incorrect,
@@ -146,7 +146,7 @@ export async function GET(request: NextRequest) {
       { 'Field': 'Total Candidates', 'Value': users.length },
       { 'Field': 'Tests Completed', 'Value': completedUsers.length },
       { 'Field': 'Tests Not Started', 'Value': notStarted },
-      { 'Field': 'Average Score (/50)', 'Value': avgScore },
+      { 'Field': 'Average Score', 'Value': avgScore },
       { 'Field': 'Average Percentage', 'Value': avgPct },
       { 'Field': 'Generated On', 'Value': new Date().toLocaleString('en-IN') },
     ];

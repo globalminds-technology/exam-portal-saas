@@ -180,9 +180,10 @@ export default function EditQuestionPage({
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
+              required
               className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
             >
-              <option value="">Uncategorized / General</option>
+              <option value="" disabled>Select a category...</option>
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}

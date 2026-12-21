@@ -240,6 +240,57 @@ export default function DetailedResultPage({
         </div>
       </div>
 
+      {/* Category-wise Score Breakdown */}
+      {(() => {
+        const categoryMap = new Map<string, { total: number; correct: number }>();
+        const questionsList = Array.isArray(questions) ? questions : [];
+        for (const q of questionsList) {
+          const cat = q.category || 'Uncategorized';
+          const entry = categoryMap.get(cat) ?? { total: 0, correct: 0 };
+          entry.total += 1;
+          if (q.status === 'CORRECT') entry.correct += 1;
+          categoryMap.set(cat, entry);
+        }
+        const categories = Array.from(categoryMap.entries());
+        if (categories.length === 0) return null;
+
+        return (
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900">Category-wise Score</h3>
+              <span className="text-xs font-semibold text-slate-500">
+                Total: {assessment.score} / {assessment.totalQuestions}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {categories.map(([cat, stats]) => {
+                const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+                return (
+                  <div
+                    key={cat}
+                    className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-slate-800 truncate">{cat}</span>
+                      <span className="text-sm font-extrabold text-blue-600 whitespace-nowrap">
+                        {stats.correct} / {stats.total}
+                      </span>
+                    </div>
+                    <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-blue-600 rounded-full transition-all"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                    <div className="text-xs text-slate-500 text-right">{pct}%</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Question-by-Question Evaluation Review */}
       <div className="space-y-4">
         <h3 className="text-lg font-bold text-slate-900">

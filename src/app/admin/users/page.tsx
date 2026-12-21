@@ -1435,7 +1435,10 @@ Portal URL: ${origin}/login`;
                       <td className="py-4 px-4 whitespace-nowrap font-bold text-slate-900">
                         {latestExam && latestExam.status === 'COMPLETED' ? (
                           <span>
-                            {latestExam.score}/50{' '}
+                            {latestExam.score}/
+                            {latestExam.percentage > 0
+                              ? Math.round((latestExam.score * 100) / latestExam.percentage)
+                              : 50}{' '}
                             <span className="text-xs font-normal text-slate-400">
                               ({latestExam.percentage.toFixed(0)}%)
                             </span>
@@ -2185,7 +2188,14 @@ Portal URL: ${origin}/login`;
                     Status: <span className="font-bold">{userToRetake.assessments[0].status}</span> •
                     Score:{' '}
                     <span className="font-bold">
-                      {userToRetake.assessments[0].score}/50 (
+                      {userToRetake.assessments[0].score}/
+                      {userToRetake.assessments[0].percentage > 0
+                        ? Math.round(
+                            (userToRetake.assessments[0].score * 100) /
+                              userToRetake.assessments[0].percentage
+                          )
+                        : 50}{' '}
+                      (
                       {userToRetake.assessments[0].percentage?.toFixed(0)}%)
                     </span>
                   </div>
