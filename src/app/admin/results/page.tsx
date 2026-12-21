@@ -325,7 +325,7 @@ export default function AdminResultsPage() {
               <div className="text-xl font-extrabold text-amber-700">
                 {selectedBatch.avgScore ?? '—'}
               </div>
-              <div className="text-xs text-amber-500 font-medium">Avg Score (/50)</div>
+              <div className="text-xs text-amber-500 font-medium">Avg Score</div>
             </div>
           </div>
         )}

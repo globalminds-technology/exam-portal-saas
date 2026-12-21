@@ -109,6 +109,9 @@ export async function getDetailedAssessmentResult(assessmentId: string) {
         include: {
           question: {
             include: {
+              category: {
+                select: { name: true },
+              },
               options: {
                 orderBy: { optionKey: 'asc' },
               },
@@ -145,7 +148,7 @@ export async function getDetailedAssessmentResult(assessmentId: string) {
       order: aq.questionOrder,
       questionId: q.id,
       questionText: q.questionText,
-      category: 'General',
+      category: q.category?.name ?? 'Uncategorized',
       difficulty: q.difficulty,
       options: q.options.map((opt) => ({
         key: opt.optionKey,
