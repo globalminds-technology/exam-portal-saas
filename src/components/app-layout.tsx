@@ -183,7 +183,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <Link href="/" className="flex items-center space-x-3 focus:outline-none group">
               <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden p-1 shrink-0 transition-transform group-hover:scale-105">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo.png" alt="Global Minds" className="w-full h-full object-contain" />
+                <img src="/logo.png" alt="" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col">
                 <span className="font-black text-slate-900 text-lg tracking-tight leading-none">
@@ -212,7 +212,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <Link href="/user/dashboard" className="flex items-center space-x-3 focus:outline-none group">
                 <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden p-1 shrink-0 transition-transform group-hover:scale-105">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logo.png" alt="Global Minds" className="w-full h-full object-contain" />
+                  <img src="/logo.png" alt="" className="w-full h-full object-contain" />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-black text-slate-900 text-lg tracking-tight leading-none">
@@ -283,13 +283,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         >
           <div className="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden p-1 shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Global Minds" className="w-full h-full object-contain" />
+            <img src="/logo.png" alt="" className="w-full h-full object-contain" />
           </div>
           <span className="font-black text-slate-900 text-base">GLOBAL MINDS</span>
         </Link>
 
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle navigation menu"
           className="p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none"
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -310,7 +311,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <div className="flex items-center space-x-3">
                   <div className="w-9 h-9 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden p-1 shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/logo.png" alt="Global Minds" className="w-full h-full object-contain" />
+                    <img src="/logo.png" alt="" className="w-full h-full object-contain" />
                   </div>
                   <div className="flex flex-col">
                     <span className="font-black text-slate-900 text-base tracking-tight leading-none">
@@ -394,7 +395,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           >
             <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex items-center justify-center overflow-hidden p-1.5 shrink-0 transition-transform group-hover:scale-105">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="Global Minds" className="w-full h-full object-contain" />
+              <img src="/logo.png" alt="" className="w-full h-full object-contain" />
             </div>
             <div className="flex flex-col min-w-0">
               <span className="font-black text-slate-900 text-lg tracking-tight leading-none">

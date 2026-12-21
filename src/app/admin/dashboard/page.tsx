@@ -162,9 +162,21 @@ export default function AdminDashboardPage() {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-        <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-        <p className="text-slate-600 font-medium">Loading administrative dashboard...</p>
+      <div className="w-full px-4 sm:px-8 lg:px-10 py-8 space-y-8 animate-pulse">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="space-y-2">
+            <div className="h-8 w-64 bg-slate-200 rounded-lg" />
+            <div className="h-4 w-80 bg-slate-200 rounded-lg" />
+          </div>
+          <div className="h-10 w-64 bg-slate-200 rounded-xl" />
+        </div>
+        <div className="h-28 w-full bg-slate-200 rounded-3xl" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="h-28 bg-slate-200 rounded-2xl" />
+          ))}
+        </div>
+        <div className="h-96 w-full bg-slate-200 rounded-3xl" />
       </div>
     );
   }
@@ -271,11 +283,11 @@ export default function AdminDashboardPage() {
               </span>
             </div>
 
-            <h3 className="text-base sm:text-lg font-bold tracking-tight text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold tracking-tight text-slate-900">
               {examControl.isExamStarted
                 ? 'Examination Is Active — Candidates Can Attend'
                 : 'Examination Is Not Started — Candidate Entry Is Locked'}
-            </h3>
+            </h2>
 
             <p className="text-xs text-slate-500 leading-relaxed">
               {examControl.isExamStarted
@@ -337,7 +349,7 @@ export default function AdminDashboardPage() {
             <HelpCircle className="w-4 h-4 text-blue-600" />
           </div>
           <div className="text-2xl font-extrabold text-slate-900">{stats.totalQuestions}</div>
-          <div className="text-[11px] text-slate-400 mt-1">In question bank</div>
+          <div className="text-[11px] text-slate-500 mt-1">In question bank</div>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
@@ -346,7 +358,7 @@ export default function AdminDashboardPage() {
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="text-2xl font-extrabold text-emerald-700">{stats.activeQuestions}</div>
-          <div className="text-[11px] text-slate-400 mt-1">Available for assessments</div>
+          <div className="text-[11px] text-slate-500 mt-1">Available for assessments</div>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
@@ -355,7 +367,7 @@ export default function AdminDashboardPage() {
             <Users className="w-4 h-4 text-purple-600" />
           </div>
           <div className="text-2xl font-extrabold text-purple-700">{stats.totalUsers}</div>
-          <div className="text-[11px] text-slate-400 mt-1">Registered candidates</div>
+          <div className="text-[11px] text-slate-500 mt-1">Registered candidates</div>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
@@ -364,7 +376,7 @@ export default function AdminDashboardPage() {
             <PlayCircle className="w-4 h-4 text-amber-600" />
           </div>
           <div className="text-2xl font-extrabold text-amber-700">{stats.assessmentsStarted}</div>
-          <div className="text-[11px] text-slate-400 mt-1">Total exam attempts</div>
+          <div className="text-[11px] text-slate-500 mt-1">Total exam attempts</div>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
@@ -375,7 +387,7 @@ export default function AdminDashboardPage() {
           <div className="text-2xl font-extrabold text-blue-700">
             {stats.assessmentsCompleted}
           </div>
-          <div className="text-[11px] text-slate-400 mt-1">Evaluated server-side</div>
+          <div className="text-[11px] text-slate-500 mt-1">Evaluated server-side</div>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
@@ -384,9 +396,9 @@ export default function AdminDashboardPage() {
             <TrendingUp className="w-4 h-4 text-indigo-600" />
           </div>
           <div className="text-2xl font-extrabold text-indigo-700">
-            {stats.avgScore} <span className="text-xs font-normal text-slate-400">/ {(stats.recentAssessments?.[0] as any)?.totalQuestions || 30}</span>
+            {stats.avgScore} <span className="text-xs font-normal text-slate-500">/ {(stats.recentAssessments?.[0] as any)?.totalQuestions || 30}</span>
           </div>
-          <div className="text-[11px] text-slate-400 mt-1">{stats.avgPercentage}% overall</div>
+          <div className="text-[11px] text-slate-500 mt-1">{stats.avgPercentage}% overall</div>
         </div>
       </div>
 
@@ -407,14 +419,14 @@ export default function AdminDashboardPage() {
           </div>
 
           {(!stats.recentAssessments || stats.recentAssessments.length === 0) ? (
-            <div className="py-12 text-center text-slate-400 text-sm">
+            <div className="py-12 text-center text-slate-500 text-sm">
               No assessments recorded yet.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-100 text-slate-400 text-[11px] font-bold uppercase tracking-wider">
+                  <tr className="border-b border-slate-100 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
                     <th className="pb-3">Candidate</th>
                     <th className="pb-3">Status</th>
                     <th className="pb-3">Score</th>
@@ -428,7 +440,7 @@ export default function AdminDashboardPage() {
                     <tr key={a.id} className="hover:bg-slate-50/50 transition-colors">
                       <td className="py-3.5">
                         <div className="font-semibold text-slate-900">{a.user.name}</div>
-                        <div className="text-xs text-slate-400">{a.user.email}</div>
+                        <div className="text-xs text-slate-500">{a.user.email}</div>
                       </td>
                       <td className="py-3.5">
                         <span
@@ -459,7 +471,7 @@ export default function AdminDashboardPage() {
                             Review &rarr;
                           </Link>
                         ) : (
-                          <span className="text-xs text-slate-400">-</span>
+                          <span className="text-xs text-slate-500">-</span>
                         )}
                       </td>
                     </tr>
